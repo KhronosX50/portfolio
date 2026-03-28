@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Iden Tharos — Creator & Digital Maker</title>
+  <meta name="description" content="Iden Tharos — Fiction author, web template designer, and freelance developer. Books, digital products, and custom websites."/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --parchment: #f7f3ec;
+      --cream: #faf7f2;
+      --warm: #ede8df;
+      --ink: #1c1a16;
+      --brown: #3d3028;
+      --muted: #8c8070;
+      --border: rgba(28,26,22,0.1);
+      --rust: #9b4f2a;
+      --gold: #b8862a;
+      --sage: #4a6741;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--parchment);
+      color: var(--ink);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* Subtle paper texture */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.4rem 4rem;
+      background: rgba(247,243,236,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700;
+      letter-spacing: 0.05em; color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+    .nav-links a {
+      font-size: 0.72rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-cta {
+      background: var(--ink) !important; color: var(--cream) !important;
+      padding: 0.55rem 1.4rem !important; font-weight: 400 !important;
+      transition: background 0.3s !important;
+    }
+    .nav-cta:hover { background: var(--rust) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      padding-top: 4.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-left {
+      padding: 6rem 4rem 6rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+
+    /* Decorative corner */
+    .hero-left::before {
+      content: '';
+      position: absolute;
+      top: 6rem; left: 4rem;
+      width: 40px; height: 40px;
+      border-top: 1px solid var(--gold);
+      border-left: 1px solid var(--gold);
+      opacity: 0.5;
+    }
+    .hero-left::after {
+      content: '';
+      position: absolute;
+      bottom: 6rem; right: 0;
+      width: 40px; height: 40px;
+      border-bottom: 1px solid var(--gold);
+      border-right: 1px solid var(--gold);
+      opacity: 0.5;
+    }
+
+    .hero-tag {
+      font-size: 0.65rem; letter-spacing: 0.4em;
+      text-transform: uppercase; color: var(--rust);
+      margin-bottom: 2.5rem;
+      display: flex; align-items: center; gap: 1rem;
+      opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+    .hero-tag::before { content: ''; width: 24px; height: 1px; background: var(--rust); }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(3.5rem, 7vw, 7rem);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      opacity: 0; animation: fadeUp 0.8s ease 0.4s forwards;
+    }
+
+    .hero-name-italic {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-weight: 400;
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      line-height: 1; color: var(--rust);
+      margin-bottom: 2.5rem;
+      opacity: 0; animation: fadeUp 0.8s ease 0.5s forwards;
+    }
+
+    .hero-roles {
+      display: flex; gap: 0.8rem; flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+      opacity: 0; animation: fadeUp 0.8s ease 0.6s forwards;
+    }
+
+    .role-tag {
+      border: 1px solid var(--border);
+      padding: 0.35rem 1rem;
+      font-size: 0.68rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--brown);
+      transition: all 0.2s;
+    }
+    .role-tag:hover { border-color: var(--rust); color: var(--rust); }
+
+    .hero-bio {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic; font-size: 1rem;
+      line-height: 1.8; color: var(--muted);
+      max-width: 420px; margin-bottom: 3rem;
+      opacity: 0; animation: fadeUp 0.8s ease 0.7s forwards;
+    }
+
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.8s ease 0.9s forwards;
+    }
+
+    .btn-primary {
+      background: var(--ink); color: var(--cream);
+      padding: 0.9rem 2.5rem; text-decoration: none;
+      font-size: 0.72rem; letter-spacing: 0.15em;
+      text-transform: uppercase; font-weight: 400;
+      transition: all 0.3s; border: 1px solid var(--ink);
+    }
+    .btn-primary:hover { background: var(--rust); border-color: var(--rust); }
+
+    .btn-secondary {
+      background: transparent; color: var(--ink);
+      padding: 0.9rem 2.5rem; text-decoration: none;
+      font-size: 0.72rem; letter-spacing: 0.15em;
+      text-transform: uppercase; font-weight: 400;
+      border: 1px solid var(--border); transition: all 0.3s;
+    }
+    .btn-secondary:hover { border-color: var(--ink); }
+
+    /* Hero right */
+    .hero-right {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      background: var(--warm);
+      position: relative; overflow: hidden;
+    }
+
+    .hero-image-area {
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      font-size: 0.65rem; letter-spacing: 0.3em;
+      color: var(--muted); text-transform: uppercase;
+    }
+
+    /* Decorative grid overlay */
+    .hero-image-area::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.5;
+    }
+
+    .hero-stats-row {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-stat {
+      padding: 1.5rem;
+      border-right: 1px solid var(--border);
+      text-align: center;
+      background: var(--cream);
+    }
+    .hero-stat:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; font-weight: 700;
+      color: var(--rust); display: block; line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.6rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--muted); margin-top: 0.3rem;
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-bar {
+      overflow: hidden; white-space: nowrap;
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+      background: var(--ink);
+    }
+    .marquee-track { display: inline-flex; animation: marquee 25s linear infinite; }
+    .marquee-item {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-size: 0.95rem;
+      color: rgba(247,243,236,0.4); padding: 0 3rem;
+      letter-spacing: 0.05em;
+    }
+    .marquee-sep { color: var(--rust); font-style: normal; }
+
+    /* ── WHAT I DO ── */
+    .what-i-do {
+      padding: 7rem 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 0.62rem; letter-spacing: 0.4em;
+      text-transform: uppercase; color: var(--rust);
+      margin-bottom: 4rem;
+      display: flex; align-items: center; gap: 1.5rem;
+    }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); max-width: 60px; }
+
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--border);
+    }
+
+    .service-card {
+      background: var(--parchment);
+      padding: 3rem 2.5rem;
+      position: relative; overflow: hidden;
+      transition: background 0.4s;
+    }
+    .service-card:hover { background: var(--cream); }
+
+    .service-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem; font-weight: 700;
+      color: rgba(28,26,22,0.05);
+      position: absolute; top: 1rem; right: 1.5rem;
+      line-height: 1; letter-spacing: -0.05em;
+    }
+
+    .service-icon { font-size: 1.8rem; margin-bottom: 1.5rem; display: block; }
+
+    .service-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      margin-bottom: 1rem; line-height: 1.2;
+    }
+
+    .service-desc {
+      font-size: 0.85rem; line-height: 1.8;
+      color: var(--muted); margin-bottom: 2rem;
+    }
+
+    .service-link {
+      font-size: 0.68rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--rust);
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+      padding-bottom: 1px; transition: opacity 0.2s;
+    }
+    .service-link:hover { opacity: 0.6; }
+
+    /* ── TEMPLATES ── */
+    .templates {
+      padding: 7rem 4rem;
+      background: var(--warm);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; margin-bottom: 4rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 3.5vw, 3.5rem);
+      line-height: 1; letter-spacing: -0.02em;
+    }
+    .section-title em { font-style: italic; color: var(--rust); }
+
+    .section-link {
+      font-size: 0.68rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--ink);
+      text-decoration: none; border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px; transition: color 0.2s, border-color 0.2s;
+    }
+    .section-link:hover { color: var(--rust); border-color: var(--rust); }
+
+    .templates-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .template-card {
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .template-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(28,26,22,0.12);
+    }
+
+    .template-preview {
+      height: 160px; background: var(--warm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.55rem; letter-spacing: 0.2em;
+      color: var(--muted); text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      position: relative; overflow: hidden;
+    }
+
+    /* Color accent per template */
+    .template-card:nth-child(1) .template-preview { background: #0f0e0c; color: rgba(245,240,232,0.3); }
+    .template-card:nth-child(2) .template-preview { background: #0a0a08; color: rgba(248,247,255,0.3); }
+    .template-card:nth-child(3) .template-preview { background: #0e0c0a; color: rgba(245,240,232,0.3); }
+    .template-card:nth-child(4) .template-preview { background: #faf9f7; color: rgba(13,13,13,0.3); border: 1px solid #e8e4de; }
+
+    .template-preview-label {
+      position: absolute; bottom: 0.8rem; left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.55rem; letter-spacing: 0.25em;
+      text-transform: uppercase; white-space: nowrap;
+    }
+
+    .template-info { padding: 1.2rem 1.5rem; }
+
+    .template-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .template-pages {
+      font-size: 0.68rem; color: var(--muted);
+      letter-spacing: 0.05em; margin-bottom: 0.8rem;
+    }
+
+    .template-footer {
+      display: flex; justify-content: space-between;
+      align-items: center; padding-top: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .template-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; color: var(--rust); font-weight: 700;
+    }
+
+    .template-buy {
+      font-size: 0.62rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--ink);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .template-buy:hover { color: var(--rust); }
+
+    /* ── BOOKS ── */
+    .books {
+      padding: 7rem 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .books-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 3rem; margin-top: 4rem;
+    }
+
+    .book-card {
+      display: flex; flex-direction: column;
+    }
+
+    .book-cover {
+      aspect-ratio: 2/3;
+      position: relative; overflow: hidden;
+      margin-bottom: 1.5rem;
+      box-shadow: 4px 4px 20px rgba(28,26,22,0.15);
+    }
+
+    .book-cover-inner {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      justify-content: space-between;
+      padding: 1.5rem;
+    }
+
+    /* Book 1 — Heir of Ash */
+    .book-1 .book-cover-inner { background: linear-gradient(160deg, #1a1208, #2d1a0a, #8b3a1a); }
+    /* Book 2 — Eidon */
+    .book-2 .book-cover-inner { background: linear-gradient(160deg, #080d1a, #0d1a2d, #1a3d6b); }
+    /* Book 3 — Perfect World */
+    .book-3 .book-cover-inner { background: linear-gradient(160deg, #0a0a12, #1a0a1a, #3d1a5a); }
+
+    .book-cover-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700; font-size: 1.2rem;
+      line-height: 1.2; color: rgba(247,243,236,0.95);
+      letter-spacing: 0.02em;
+    }
+
+    .book-cover-author {
+      font-size: 0.6rem; letter-spacing: 0.25em;
+      text-transform: uppercase; color: rgba(247,243,236,0.45);
+    }
+
+    .book-genre-bar {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 3px;
+    }
+    .book-1 .book-genre-bar { background: linear-gradient(90deg, #9b4f2a, #b8862a); }
+    .book-2 .book-genre-bar { background: linear-gradient(90deg, #2a4f9b, #2a7ab8); }
+    .book-3 .book-genre-bar { background: linear-gradient(90deg, #7a2a9b, #9b2a7a); }
+
+    .book-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700;
+      margin-bottom: 0.3rem; letter-spacing: 0.01em;
+    }
+
+    .book-meta {
+      font-size: 0.68rem; color: var(--rust);
+      letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .book-desc {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic; font-size: 0.85rem;
+      line-height: 1.7; color: var(--muted);
+    }
+
+    /* ── TESTIMONIAL ── */
+    .testimonial {
+      padding: 7rem 4rem;
+      background: var(--ink); color: var(--parchment);
+      border-bottom: 1px solid rgba(247,243,236,0.08);
+      position: relative; overflow: hidden;
+    }
+
+    .testimonial::before {
+      content: '"';
+      position: absolute; font-family: 'Playfair Display', serif;
+      font-size: 28rem; color: rgba(247,243,236,0.03);
+      top: -8rem; left: 2rem; line-height: 1;
+      pointer-events: none;
+    }
+
+    .testimonial-inner {
+      max-width: 700px; margin: 0 auto; text-align: center;
+      position: relative; z-index: 1;
+    }
+
+    .testimonial-stars { font-size: 1rem; color: var(--gold); letter-spacing: 0.2em; margin-bottom: 2rem; }
+
+    .testimonial-quote {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+      font-size: clamp(1.2rem, 2vw, 1.7rem);
+      line-height: 1.6; color: var(--parchment);
+      margin-bottom: 2.5rem;
+    }
+
+    .testimonial-author {
+      font-size: 0.68rem; letter-spacing: 0.25em;
+      text-transform: uppercase; color: rgba(247,243,236,0.35);
+    }
+    .testimonial-author strong { color: var(--gold); font-weight: 400; }
+
+    /* ── HIRE ── */
+    .hire {
+      padding: 7rem 4rem;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hire-left {}
+    .hire-heading {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(2.5rem, 4vw, 4.5rem);
+      line-height: 0.95; letter-spacing: -0.02em;
+      margin-bottom: 2rem;
+    }
+    .hire-heading em { font-style: italic; color: var(--rust); display: block; }
+
+    .hire-desc {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic; font-size: 1rem;
+      line-height: 1.8; color: var(--muted);
+      margin-bottom: 3rem;
+    }
+
+    .hire-services { display: flex; flex-direction: column; gap: 0.8rem; }
+    .hire-service {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 0.8rem 0; border-bottom: 1px solid var(--border);
+    }
+    .hire-service:last-child { border-bottom: none; }
+    .hire-service-dot { width: 5px; height: 5px; background: var(--rust); transform: rotate(45deg); flex-shrink: 0; }
+    .hire-service-text { font-size: 0.88rem; color: var(--brown); }
+
+    /* Contact form */
+    .hire-right {}
+    .hire-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-label { font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); }
+    .form-input, .form-select, .form-textarea {
+      background: var(--warm); border: 1px solid var(--border);
+      padding: 0.9rem 1.2rem; font-family: 'Jost', sans-serif;
+      font-size: 0.88rem; font-weight: 300; color: var(--ink);
+      outline: none; transition: border-color 0.3s; width: 100%;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--rust); }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--muted); }
+    .form-select { appearance: none; cursor: pointer; }
+    .form-textarea { min-height: 120px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+    .form-submit {
+      background: var(--ink); color: var(--cream); border: none;
+      padding: 1.1rem 2rem; font-family: 'Jost', sans-serif;
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      cursor: pointer; transition: background 0.3s;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .form-submit:hover { background: var(--rust); }
+
+    .form-success {
+      display: none; background: rgba(155,79,42,0.08);
+      border: 1px solid rgba(155,79,42,0.2);
+      padding: 1rem 1.5rem; font-family: 'Libre Baskerville', serif;
+      font-style: italic; font-size: 0.95rem; color: var(--rust);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--brown); color: var(--parchment);
+      padding: 4rem;
+      display: grid; grid-template-columns: 1fr auto 1fr;
+      align-items: center; gap: 2rem;
+      border-top: 3px solid var(--rust);
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-links {
+      display: flex; gap: 2rem; list-style: none; justify-content: center;
+    }
+    .footer-links a {
+      font-size: 0.65rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: rgba(247,243,236,0.4);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--parchment); }
+
+    .footer-right {
+      text-align: right;
+      font-size: 0.68rem; color: rgba(247,243,236,0.25);
+    }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(28px); transition: all 0.75s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 6rem 2rem 4rem; border-right: none; }
+      .hero-right { min-height: 300px; }
+      .what-i-do, .templates, .books, .hire { padding: 5rem 2rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .templates-grid { grid-template-columns: 1fr 1fr; }
+      .books-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .testimonial { padding: 5rem 2rem; }
+      .hire { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { grid-template-columns: 1fr; text-align: center; padding: 3rem 2rem; }
+      .footer-right { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Iden Tharos</a>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#books">Books</a></li>
+      <li><a href="#templates">Templates</a></li>
+      <li><a href="#hire" class="nav-cta">Hire Me</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-tag">Creator · Writer · Builder</p>
+      <h1 class="hero-name">Iden</h1>
+      <p class="hero-name-italic">Tharos.</p>
+      <div class="hero-roles">
+        <span class="role-tag">Fiction Author</span>
+        <span class="role-tag">Template Designer</span>
+        <span class="role-tag">Web Developer</span>
+      </div>
+      <p class="hero-bio">
+        I write dark fiction, build digital products, and craft websites for people who take their online presence seriously. Three crafts, one voice.
+      </p>
+      <div class="hero-actions">
+        <a href="#templates" class="btn-primary">Browse Templates</a>
+        <a href="#books" class="btn-secondary">Read My Books</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-image-area">
+        [ Your Photo ]
+      </div>
+      <div class="hero-stats-row">
+        <div class="hero-stat">
+          <span class="stat-num">4+</span>
+          <p class="stat-label">Bundles</p>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-num">3</span>
+          <p class="stat-label">Novels</p>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-num">∞</span>
+          <p class="stat-label">Ideas</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span class="marquee-item">Fiction Author <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">HTML Templates <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Dark Fantasy <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Web Developer <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Digital Products <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Gothic Crime <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Iden Tharos <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Fiction Author <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">HTML Templates <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Dark Fantasy <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Web Developer <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Digital Products <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Gothic Crime <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Iden Tharos <span class="marquee-sep">✦</span></span>
+    </div>
+  </div>
+
+  <!-- WHAT I DO -->
+  <section class="what-i-do reveal" id="work">
+    <p class="section-label">What I Do</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-num">01</span>
+        <span class="service-icon">📖</span>
+        <h3 class="service-title">Dark Fiction & Novels</h3>
+        <p class="service-desc">I write atmospheric, character-driven fiction across dark fantasy, gothic crime, and post-apocalyptic battle royale. Stories with weight, voice, and staying power.</p>
+        <a href="#books" class="service-link">Read My Work →</a>
+      </div>
+      <div class="service-card">
+        <span class="service-num">02</span>
+        <span class="service-icon">🖥️</span>
+        <h3 class="service-title">HTML Template Bundles</h3>
+        <p class="service-desc">Professional, design-forward website templates for small businesses, freelancers, restaurants, and fashion brands. Buy once, own forever, launch today.</p>
+        <a href="#templates" class="service-link">Browse Templates →</a>
+      </div>
+      <div class="service-card">
+        <span class="service-num">03</span>
+        <span class="service-icon">⚡</span>
+        <h3 class="service-title">Freelance Web Development</h3>
+        <p class="service-desc">Custom websites built fast and built right. From landing pages to full multi-page sites. Clean code, no bloat, delivered as deployable HTML files.</p>
+        <a href="#hire" class="service-link">Hire Me →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEMPLATES -->
+  <section class="templates reveal" id="templates">
+    <div class="section-header">
+      <div>
+        <p class="section-label" style="margin-bottom:1rem;">Digital Products</p>
+        <h2 class="section-title">Template <em>Bundles</em></h2>
+      </div>
+      <a href="https://identharos.gumroad.com" target="_blank" class="section-link">View All on Gumroad →</a>
+    </div>
+    <div class="templates-grid">
+      <div class="template-card reveal">
+        <div class="template-preview">
+          <span class="template-preview-label" style="color:rgba(200,131,26,0.6);">Bold Business</span>
+        </div>
+        <div class="template-info">
+          <h3 class="template-name">Bold Business Bundle</h3>
+          <p class="template-pages">3 templates · Homepage, Services, Book Page</p>
+          <div class="template-footer">
+            <span class="template-price">$27</span>
+            <a href="https://identharos.gumroad.com" target="_blank" class="template-buy">Get It →</a>
+          </div>
+        </div>
+      </div>
+      <div class="template-card reveal">
+        <div class="template-preview">
+          <span class="template-preview-label" style="color:rgba(129,140,248,0.7);">Folio Bundle</span>
+        </div>
+        <div class="template-info">
+          <h3 class="template-name">Folio Bundle</h3>
+          <p class="template-pages">3 templates · Portfolio, Case Study, About</p>
+          <div class="template-footer">
+            <span class="template-price">$27</span>
+            <a href="https://identharos.gumroad.com" target="_blank" class="template-buy">Get It →</a>
+          </div>
+        </div>
+      </div>
+      <div class="template-card reveal">
+        <div class="template-preview">
+          <span class="template-preview-label" style="color:rgba(200,131,26,0.6);">Dine Bundle</span>
+        </div>
+        <div class="template-info">
+          <h3 class="template-name">Dine Bundle</h3>
+          <p class="template-pages">3 templates · Homepage, Menu, Reservations</p>
+          <div class="template-footer">
+            <span class="template-price">$27</span>
+            <a href="https://identharos.gumroad.com" target="_blank" class="template-buy">Get It →</a>
+          </div>
+        </div>
+      </div>
+      <div class="template-card reveal">
+        <div class="template-preview">
+          <span class="template-preview-label" style="color:rgba(13,13,13,0.35);">Mode Bundle</span>
+        </div>
+        <div class="template-info">
+          <h3 class="template-name">Mode Bundle</h3>
+          <p class="template-pages">3 templates · Fashion Homepage, Shop, About</p>
+          <div class="template-footer">
+            <span class="template-price">$27</span>
+            <a href="https://identharos.gumroad.com" target="_blank" class="template-buy">Get It →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKS -->
+  <section class="books reveal" id="books">
+    <div class="section-header">
+      <div>
+        <p class="section-label" style="margin-bottom:1rem;">Fiction</p>
+        <h2 class="section-title">My <em>Novels</em></h2>
+      </div>
+    </div>
+    <div class="books-grid">
+      <div class="book-card reveal">
+        <div class="book-cover book-1">
+          <div class="book-cover-inner">
+            <h3 class="book-cover-title">Heir of Ash</h3>
+            <p class="book-cover-author">Iden Tharos</p>
+          </div>
+          <div class="book-genre-bar"></div>
+        </div>
+        <h3 class="book-title">Heir of Ash</h3>
+        <p class="book-meta">Dark Fantasy · Gothic Crime</p>
+        <p class="book-desc">The Godfather through a gothic lens. Leo inherits a legacy of shadows, secrets, and blood — and a mother who believes he's dead.</p>
+      </div>
+      <div class="book-card reveal">
+        <div class="book-cover book-2">
+          <div class="book-cover-inner">
+            <h3 class="book-cover-title">Eidon: The Shape Within</h3>
+            <p class="book-cover-author">Iden Tharos</p>
+          </div>
+          <div class="book-genre-bar"></div>
+        </div>
+        <h3 class="book-title">Eidon: The Shape Within</h3>
+        <p class="book-meta">Fantasy · Psychological · School Life</p>
+        <p class="book-desc">Six students at Idryma Academy each harbour an Eidon — a manifestation of their innermost idea. What lives inside you will define you.</p>
+      </div>
+      <div class="book-card reveal">
+        <div class="book-cover book-3">
+          <div class="book-cover-inner">
+            <h3 class="book-cover-title">Perfect World</h3>
+            <p class="book-cover-author">Iden Tharos</p>
+          </div>
+          <div class="book-genre-bar"></div>
+        </div>
+        <h3 class="book-title">Perfect World</h3>
+        <p class="book-meta">Post-Apocalyptic · Battle Royale · Tokusatsu</p>
+        <p class="book-desc">Seven Avatars. One battle royale. One winner gets to recreate the world. But Ren has won before — and the world still burns.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="testimonial reveal">
+    <div class="testimonial-inner">
+      <div class="testimonial-stars">★★★★★</div>
+      <blockquote class="testimonial-quote">
+        "The template was exactly what I needed — clean, professional, and genuinely beautiful. I had my site live in under an hour."
+      </blockquote>
+      <p class="testimonial-author">— <strong>Satisfied Customer</strong>, Gumroad Buyer</p>
+    </div>
+  </section>
+
+  <!-- HIRE -->
+  <section class="hire reveal" id="hire">
+    <div class="hire-left">
+      <h2 class="hire-heading">
+        Let's Build
+        <em>Something.</em>
+      </h2>
+      <p class="hire-desc">
+        Need a custom website, a landing page, or something in between? I build clean, fast, deployable HTML sites with real design sensibility.
+      </p>
+      <div class="hire-services">
+        <div class="hire-service">
+          <div class="hire-service-dot"></div>
+          <p class="hire-service-text">Custom landing pages & business websites</p>
+        </div>
+        <div class="hire-service">
+          <div class="hire-service-dot"></div>
+          <p class="hire-service-text">Author & creator portfolio sites</p>
+        </div>
+        <div class="hire-service">
+          <div class="hire-service-dot"></div>
+          <p class="hire-service-text">Restaurant, boutique & event pages</p>
+        </div>
+        <div class="hire-service">
+          <div class="hire-service-dot"></div>
+          <p class="hire-service-text">Template customisation & branding</p>
+        </div>
+      </div>
+    </div>
+    <div class="hire-right">
+      <form class="hire-form" id="hireForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-input" placeholder="Full name"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="your@email.com"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">What Do You Need?</label>
+          <select class="form-select">
+            <option>Custom website</option>
+            <option>Landing page</option>
+            <option>Template customisation</option>
+            <option>Author / portfolio site</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tell Me More</label>
+          <textarea class="form-textarea" placeholder="What are you building? Any references or ideas?"></textarea>
+        </div>
+        <button type="button" class="form-submit" id="hireSubmit">
+          Send Enquiry <span>→</span>
+        </button>
+        <div class="form-success" id="hireSuccess">
+          Message received. I'll be in touch within 24 hours.
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-brand">Iden Tharos</p>
+    <ul class="footer-links">
+      <li><a href="https://identharos.gumroad.com" target="_blank">Gumroad</a></li>
+      <li><a href="#books">Books</a></li>
+      <li><a href="#hire">Contact</a></li>
+    </ul>
+    <p class="footer-right">© 2025 Iden Tharos. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Hire form
+    document.getElementById('hireSubmit').addEventListener('click', () => {
+      const inputs = document.querySelectorAll('#hireForm .form-input, #hireForm .form-textarea');
+      let valid = true;
+      inputs.forEach(i => {
+        if (!i.value.trim()) {
+          i.style.borderColor = '#9b4f2a';
+          valid = false;
+          setTimeout(() => i.style.borderColor = '', 1500);
+        }
+      });
+      if (valid) {
+        document.getElementById('hireSubmit').style.display = 'none';
+        document.getElementById('hireSuccess').style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
